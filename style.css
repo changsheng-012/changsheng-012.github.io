@@ -193,3 +193,46 @@ section.work{padding-bottom:4.2rem}
  .work-links{justify-content:center;gap:.35rem 1.6rem}
  .work-links button{width:100%;justify-content:center}
 }
+
+/* The two policies see the same packet arrival in the default simulation. */
+#switchyard{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:2.15rem}
+#switchyard .medium{margin-top:0}
+#switchyard h3{font-size:clamp(2.1rem,3.4vw,3.15rem)}
+#switchyard .measured{color:#213258}
+.packet-deck{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:1.05rem;min-width:0;padding:clamp(1.3rem,2.35vw,2.45rem);background:linear-gradient(126deg,#10153a,#122c68 90%);color:white;border-radius:14px}
+.packet-deck:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:radial-gradient(#a0baff .85px,transparent 1px) center 1px/18px 18px;border-radius:inherit}
+.deck-head,.packet-line,.deck-key,.deck-key span,.policy{display:flex;align-items:center}
+.deck-head,.packet-line{justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+.deck-head{font:.79rem/1.3 var(--mono);letter-spacing:.045em;color:#c4d4fd;text-transform:uppercase}
+.deck-head span:first-child:before{content:"";display:inline-block;vertical-align:.08em;margin-right:.56rem;width:.49rem;height:.49rem;border-radius:50%;background:#ff8f5b}
+.packet-line strong{font-size:clamp(1.15rem,1.85vw,1.6rem);letter-spacing:-.04em}
+.packet-line output{color:#ffb790;font:500 clamp(.86rem,1.2vw,1.12rem)/1.35 var(--mono)}
+.priority output{color:#68f6d8}
+.queue-pair{display:grid;gap:6px;margin-top:2px}
+.queue-row{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:clamp(2px,.29vw,5px)}
+.queue-row i,.deck-key span:before{background:#539bff;border-radius:3px}
+.queue-row i{height:clamp(22px,2.05vw,31px)}
+.queue-row i.file,.deck-key span:nth-child(2):before{background:#56e6c2}
+.deck-key span:nth-child(3):before,.priority .queue-row:first-child i{background:transparent;box-shadow:inset 0 0 0 1px #94a8d2}
+.priority .queue-row:nth-child(2) i{background:#56e6c2}
+.deck-key{gap:1.2rem;font:.82rem var(--mono);color:#e7efff}
+.deck-key span:before{content:"";width:.64rem;height:.64rem;margin-right:.42rem;border-radius:2px}
+#queue-caption{color:#e7ecfb;line-height:1.4}
+.policy{padding:.26rem;background:#081738;border-radius:.62rem;gap:.25rem}
+.policy button{width:50%;font-size:.95rem;min-height:2.65rem;border-radius:.45rem;font-weight:700;letter-spacing:-.01em;color:#d4e1ff}
+.policy button[aria-pressed=true]{color:#16224e;background:#f5f8ff}
+.policy button[aria-pressed=false]:hover{background:#223f80}
+.policy button:focus-visible{outline:2px solid #ffb790;outline-offset:1px}
+.lab-record{line-height:1.45;font-variant-numeric:tabular-nums}
+.lab-record table{width:100%;border-collapse:collapse}
+.lab-record th,.lab-record td{text-align:right;padding:.65rem .2rem;border-bottom:1px solid #c9d4ef}
+.lab-record th:first-child{text-align:left}
+.lab-record p{font-size:.93rem}
+.lab-record a{color:#163ab9;text-decoration:underline;text-underline-offset:.14rem}
+@media (max-width:1050px){#switchyard{gap:1.6rem}.section-top{flex-wrap:wrap}}
+@media (max-width:800px){#switchyard{grid-template-columns:1fr;gap:1.4rem}#switchyard p{max-width:none}.packet-deck{padding:1.25rem;gap:.92rem}.queue-row i{height:25px}.packet-line strong{font-size:1.4rem}}
+@media (max-width:590px){.filters{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.35rem}.filters button{padding:.55rem .8rem;font-size:.9rem}.lab-record{padding:1rem}.lab-record table{font-size:.91rem}.lab-record .toggle button{font-size:.88rem;padding:.48rem .65rem}}
+@media (max-width:425px){.packet-deck{padding:1.05rem;gap:.85rem}#queue-caption{font-size:.91rem;min-height:2.8em}.policy button{font-size:.85rem}.queue-row i{height:22px}.packet-line strong{font-size:1.13rem}.packet-line output{font-size:.8rem}.deck-key{font-size:.75rem}.lab-record{padding:.82rem}.lab-record table{font-size:.81rem}.lab-record .toggle button{font-size:.84rem;padding:.46rem .5rem}}
+@media (max-width:354px){.packet-line{flex-direction:column;align-items:start}.policy button{font-size:.78rem}}
+
+#switchyard[hidden]{display:none}

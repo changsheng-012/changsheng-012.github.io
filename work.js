@@ -8,9 +8,20 @@
       card.hidden = f.dataset.type!=='all' && !card.dataset.category.split(' ').includes(f.dataset.type);
       if(!card.hidden)count++;
     }
-    $('#count').textContent=count+' projects shown';
+    $('#count').textContent=count+(count===1?' project shown':' projects shown');
   });
   $('.filters').hidden=false;
+  // Buffer contents immediately before UDP packet 70, from the default replay.
+  const deck=$('.packet-deck');
+  const policy=$('.policy');
+  const choosePolicy=priority=>{
+    deck.classList.toggle('priority',priority);
+    policy.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(Boolean(i)===priority)));
+    $('#verdict').textContent=priority?'Sent after 2.22 ms':'Dropped';
+    $('#queue-caption').textContent=priority?'Video queue empty. All 25 video spaces are free.':'Shared queue full. All 50 spaces are taken.';
+  };
+  policy.querySelectorAll('button').forEach((btn,i)=>btn.addEventListener('click',()=>choosePolicy(Boolean(i))));
+  policy.hidden=false;
   const dlg=$('dialog'),body=$('#detail');
   if(typeof dlg.showModal!=='function') return;
   for(const action of document.querySelectorAll('button[data-project]'))action.hidden=false;
@@ -26,6 +37,36 @@
     buttons.forEach((b,i)=>b.onclick=()=>set(i));set(0);
   }
   const details={
+    switchyard:{
+      text:`<p>I sent a 3 Mbps UDP stream and a TCP transfer through the same 5 Mbps port. Ryu programmed Open vSwitch to put video in queue 1 and the download in queue 0. Each trial paired two ten-second runs.</p>
+      <div class="demo lab-record">
+        <h3>Mininet measurements</h3>
+        <div class="toggle" role="group" aria-label="Trial results">
+          <button type="button">All trials</button><button type="button">1</button><button type="button">2</button><button type="button">3</button>
+        </div>
+        <div id="trial-data" aria-live="polite"></div>
+        <p><a href="https://github.com/changsheng-012/switchyard/blob/main/evidence/receiver-results.txt" target="_blank" rel="noopener noreferrer">Receiver log and queue counters</a></p>
+      </div>
+      <p>These are recorded Linux results. The packet replay on this page uses a separate simulation.</p>`,
+      init(){
+        // Values transcribed from evidence/receiver-results.txt, in run order by pair.
+        const pairs=[[10,0,1.855,1.804],[14,0,1.857,1.786],[14,0,1.857,1.811]];
+        switcher(index=>{
+          const rows=index?[pairs[index-1]]:pairs;
+          const total=k=>rows.reduce((sum,row)=>sum+row[k],0);
+          const n=3125*rows.length;
+          const mbps=k=>(total(k)/rows.length).toFixed(3);
+          const loss=k=>(100*total(k)/n).toFixed(2)+'%';
+          const tr=(name,a,b)=>'<tr><th scope="row">'+name+'</th><td>'+a+'</td><td>'+b+'</td></tr>';
+          const label=index?'Trial '+index:'Three trials';
+          $('#trial-data').innerHTML='<table><thead><tr><th scope="col">'+label+'</th><th scope="col">FIFO</th><th scope="col">QoS</th></tr></thead><tbody>'+
+            tr('UDP lost',total(0),total(1))+tr('Loss',loss(0),loss(1))+tr('TCP (Mbps)',mbps(2),mbps(3))+
+            '</tbody></table><p>'+n.toLocaleString('en-US')+' UDP packets per policy. '+
+            (index?(index===2?'QoS ran first.':'FIFO ran first.'):'TCP rates are means across trials.')+'</p>';
+        });
+      }
+    },
+
     secmoe:{
       text:`<p>My ongoing research with faculty at Nirma University examines how to combine decisions from six specialist models. A single specialist can recognise an attack that the combined system misses.</p>
       <h3>Try a threshold</h3><p>Move the cutoff to see how many attacks the system catches and how often it flags normal traffic. This example uses twelve fictional scores.</p>
