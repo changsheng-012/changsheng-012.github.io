@@ -28,7 +28,7 @@ def check_view(page):
     page.evaluate("document.fonts.ready")
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    assert page.locator("#project-list article:visible").count() == 5
+    assert page.locator("#project-list article:visible").count() == 6
     assert page.locator(".queue-row i").count() == 50
     page.get_by_text("Priority QoS", exact=True).click()
     assert "2.22 ms" in page.locator("#verdict").inner_text()
@@ -47,7 +47,16 @@ def check_view(page):
         row = data.inner_text()
         assert str(loss) in row and mbps in row and first + " ran first" in row
     page.keyboard.press("Escape")
-    counts = {"network": 1, "data": 2, "security": 1, "simulation": 2, "all": 5}
+    review = page.locator("#cutpath")
+    assert review.locator(".rule-map i").count() == 24
+    assert review.locator(".grant").count() == 1
+    assert review.get_by_text("Open reviewer").get_attribute("href") == "https://changsheng-012.github.io/cutpath/"
+    for label, extras in [("One IP", 2), ("IP + port", 0), ("Broad rule", 23)]:
+        review.get_by_role("button", name=label, exact=True).click()
+        assert review.locator("output").inner_text() == f"{extras} extra"
+        assert review.locator(".rule-map i.closed").count() == 23 - extras
+        assert review.evaluate("el => el.scrollWidth <= el.clientWidth")
+    counts = {"network": 2, "data": 2, "security": 2, "simulation": 2, "all": 6}
     for kind, count in counts.items():
         page.locator(f'[data-type="{kind}"]').click()
         assert page.locator("#project-list article:visible").count() == count

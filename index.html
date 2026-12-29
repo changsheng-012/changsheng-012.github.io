@@ -9,14 +9,14 @@
 <link rel="canonical" href="https://changsheng-012.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Raj Patel | Software and network security">
-<meta property="og:description" content="Explore five software projects, an ICTCS paper on medical device traffic and ongoing intrusion detection research.">
+<meta property="og:description" content="Explore six software projects, an ICTCS paper on medical device traffic and ongoing intrusion detection research.">
 <meta property="og:url" content="https://changsheng-012.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=5e7bac99c091">
+<link rel="stylesheet" href="style.css?v=66c8a2c5fbcc">
 <script defer src="surface.js"></script>
 <script defer src="art.js"></script>
-<script defer src="work.js?v=affd74f236a1"></script>
+<script defer src="work.js?v=b15320016d22"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -71,6 +71,30 @@
     <p>What happens to a video call when a file download fills the link? I built an OpenFlow controller that gives video its own queue. Try both policies on the same packet.</p>
     <p class="measured">In three paired Mininet trials, the shared queue lost <strong>38 of 9,375</strong> video packets. Priority queuing lost <strong>none</strong>.</p>
     <div class="work-links"><button hidden type="button" data-project="switchyard" aria-haspopup="dialog">Inspect trials</button><a href="https://changsheng-012.github.io/switchyard/" rel="noopener noreferrer" target="_blank">Open lab</a><a href="https://github.com/changsheng-012/switchyard" rel="noopener noreferrer" target="_blank">Source code</a></div>
+  </div>
+</article>
+<article data-category="network security" id="cutpath">
+  <div class="packet-deck" role="group" aria-label="Orders database example. Each column is one source address and each row a TCP port.">
+    <div class="deck-head"><span>Orders database</span><span>10.10.4.x</span></div>
+    <div class="packet-line"><strong>1 approved</strong><output aria-live="polite">23 extra</output></div>
+    <div class="rule-map" aria-hidden="true">
+        <span>TCP</span><span>.16</span><span>.17</span><span>.18</span><span>.19</span><span>.20</span><span>.21</span><span>.22</span><span>.23</span>
+        <span>5431</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <span>5432</span><i></i><i></i><i></i><i></i><i class="grant"></i><i></i><i></i><i></i>
+        <span>5433</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="policy" role="group" aria-label="Narrow the firewall rule" hidden>
+      <button type="button" aria-pressed="true">Broad rule</button>
+      <button type="button" aria-pressed="false">One IP</button>
+      <button type="button" aria-pressed="false">IP + port</button>
+    </div>
+  </div>
+  <div class="project-copy">
+    <div class="medium">Network security<span>Python · JavaScript · Z3</span></div>
+    <h3>CutPath</h3>
+    <p>One computer needs the orders database on port 5432. A firewall edit lets eight addresses reach three ports. Narrow the rule to one IP, then one port, and watch the extra permissions disappear.</p>
+    <p class="measured">CutPath compares the change with the approved request, explains which rule wins and checks a proposed correction. Try it with eight synthetic cases or your own sample files.</p>
+    <div class="work-links"><a href="https://changsheng-012.github.io/cutpath/" rel="noopener noreferrer" target="_blank">Open reviewer</a><a href="https://github.com/changsheng-012/cutpath" rel="noopener noreferrer" target="_blank">Source code</a><a href="https://github.com/changsheng-012/cutpath/blob/main/docs/validation.md" rel="noopener noreferrer" target="_blank">Test results</a></div>
   </div>
 </article>
 <article data-category="security">

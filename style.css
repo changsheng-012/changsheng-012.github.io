@@ -195,10 +195,10 @@ section.work{padding-bottom:4.2rem}
 }
 
 /* The two policies see the same packet arrival in the default simulation. */
-#switchyard{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:2.15rem}
-#switchyard .medium{margin-top:0}
-#switchyard h3{font-size:clamp(2.1rem,3.4vw,3.15rem)}
-#switchyard .measured{color:#213258}
+:is(#switchyard,#cutpath){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:2.15rem}
+:is(#switchyard,#cutpath) .medium{margin-top:0}
+:is(#switchyard,#cutpath) h3{font-size:clamp(2.1rem,3.4vw,3.15rem)}
+:is(#switchyard,#cutpath) .measured{color:#213258}
 .packet-deck{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:1.05rem;min-width:0;padding:clamp(1.3rem,2.35vw,2.45rem);background:linear-gradient(126deg,#10153a,#122c68 90%);color:white;border-radius:14px}
 .packet-deck:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:radial-gradient(#a0baff .85px,transparent 1px) center 1px/18px 18px;border-radius:inherit}
 .deck-head,.packet-line,.deck-key,.deck-key span,.policy{display:flex;align-items:center}
@@ -229,10 +229,28 @@ section.work{padding-bottom:4.2rem}
 .lab-record th:first-child{text-align:left}
 .lab-record p{font-size:.93rem}
 .lab-record a{color:#163ab9;text-decoration:underline;text-underline-offset:.14rem}
-@media (max-width:1050px){#switchyard{gap:1.6rem}.section-top{flex-wrap:wrap}}
-@media (max-width:800px){#switchyard{grid-template-columns:1fr;gap:1.4rem}#switchyard p{max-width:none}.packet-deck{padding:1.25rem;gap:.92rem}.queue-row i{height:25px}.packet-line strong{font-size:1.4rem}}
+@media (max-width:1050px){:is(#switchyard,#cutpath){gap:1.6rem}.section-top{flex-wrap:wrap}}
+@media (max-width:800px){:is(#switchyard,#cutpath){grid-template-columns:1fr;gap:1.4rem}:is(#switchyard,#cutpath) p{max-width:none}.packet-deck{padding:1.25rem;gap:.92rem}.queue-row i{height:25px}.packet-line strong{font-size:1.4rem}}
 @media (max-width:590px){.filters{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.35rem}.filters button{padding:.55rem .8rem;font-size:.9rem}.lab-record{padding:1rem}.lab-record table{font-size:.91rem}.lab-record .toggle button{font-size:.88rem;padding:.48rem .65rem}}
 @media (max-width:425px){.packet-deck{padding:1.05rem;gap:.85rem}#queue-caption{font-size:.91rem;min-height:2.8em}.policy button{font-size:.85rem}.queue-row i{height:22px}.packet-line strong{font-size:1.13rem}.packet-line output{font-size:.8rem}.deck-key{font-size:.75rem}.lab-record{padding:.82rem}.lab-record table{font-size:.81rem}.lab-record .toggle button{font-size:.84rem;padding:.46rem .5rem}}
 @media (max-width:354px){.packet-line{flex-direction:column;align-items:start}.policy button{font-size:.78rem}}
 
-#switchyard[hidden]{display:none}
+:is(#switchyard,#cutpath)[hidden]{display:none}
+
+/* The orders example uses one column per source and one row per TCP port. */
+#cutpath .packet-deck{background:linear-gradient(125deg,#0f2b31,#104c4c)}
+#cutpath .deck-head{color:#cdeee9}
+#cutpath .deck-head span:first-child:before{background:#80edc6}
+#cutpath .policy{background:#08242b}
+#cutpath .policy button{width:33.333%;font-size:clamp(.77rem,1.25vw,.94rem);line-height:1.25;padding:.18rem}
+#cutpath .policy button[aria-pressed=false]{color:#ceece8}
+#cutpath .policy button[aria-pressed=false]:hover{background:#1d5257}
+#cutpath .policy button[aria-pressed=true]{background:#e0fff7;color:#0b3b3e}
+#cutpath .rule-map{display:grid;grid-template-columns:3.2em repeat(8,minmax(0,1fr));gap:clamp(3px,.38vw,7px);font:400 clamp(.69rem,1.27vw,.88rem)/1.6 var(--mono);color:#d6eeec;text-align:center;align-items:center}
+.rule-map i{display:grid;place-items:center;background:#ffc19e;color:#7f3017;min-height:1.7rem;border-radius:4px;font:700 1rem/1 var(--mono)}
+.rule-map i::before{content:"×"}
+.rule-map i.closed{background:#2b565b;color:#adcdce}
+.rule-map i.closed::before{content:"–"}
+.rule-map i.grant{background:#80edc6;color:#05473e}
+.rule-map i.grant::before{content:"✓"}
+#cutpath .aligned{color:#80edc6}

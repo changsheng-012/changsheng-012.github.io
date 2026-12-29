@@ -12,8 +12,8 @@
   });
   $('.filters').hidden=false;
   // Buffer contents immediately before UDP packet 70, from the default replay.
-  const deck=$('.packet-deck');
-  const policy=$('.policy');
+  const deck=$('#switchyard .packet-deck');
+  const policy=$('#switchyard .policy');
   const choosePolicy=priority=>{
     deck.classList.toggle('priority',priority);
     policy.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(Boolean(i)===priority)));
@@ -22,6 +22,25 @@
   };
   policy.querySelectorAll('button').forEach((btn,i)=>btn.addEventListener('click',()=>choosePolicy(Boolean(i))));
   policy.hidden=false;
+
+  // Show the two edits in the bundled orders ticket. The full reviewer runs separately.
+  const scope=$('#cutpath .policy');
+  const access=$('#cutpath output');
+  const cells=document.querySelectorAll('#cutpath .rule-map i');
+  const steps=scope.querySelectorAll('button');
+  steps.forEach((button,stage)=>button.addEventListener('click',()=>{
+    steps.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    let extra=0;
+    cells.forEach((cell,i)=>{
+      const approved=cell.classList.contains('grant');
+      const allow=stage===0 || (stage===1 && i%8===4) || approved;
+      cell.classList.toggle('closed',!allow);
+      if(allow && !approved)extra++;
+    });
+    access.textContent=extra+' extra';
+    access.classList.toggle('aligned',extra===0);
+  }));
+  scope.hidden=false;
   const dlg=$('dialog'),body=$('#detail');
   if(typeof dlg.showModal!=='function') return;
   for(const action of document.querySelectorAll('button[data-project]'))action.hidden=false;
