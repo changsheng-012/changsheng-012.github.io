@@ -1,6 +1,6 @@
-@font-face{font-family:DM;src:url('fonts/DMSans_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:DM;src:url('fonts/DMSans_700Bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:Mono;src:url('fonts/DMMono_400Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:DM;src:url('fonts/DMSans_400Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url('fonts/DMSans_700Bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url('fonts/DMMono_400Regular.woff') format('woff');font-display:swap}
 :root{--ink:#11182b;--muted:#475169;--blue:#2e4df1;--hair:#dfe3ef;--paper:#fbfcff;--mono:Mono,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1.8rem}
@@ -254,3 +254,11 @@ section.work{padding-bottom:4.2rem}
 .rule-map i.grant{background:#80edc6;color:#05473e}
 .rule-map i.grant::before{content:"✓"}
 #cutpath .aligned{color:#80edc6}
+
+.availability{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:1.05rem;color:var(--muted);font-size:.91rem;line-height:1.5}
+.availability a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.2rem;color:var(--blue);font-weight:700}
+.availability a:hover{text-decoration:underline;text-underline-offset:4px}
+.availability svg{width:1rem;height:1rem}
+.availability strong{color:#156351;font-weight:700}
+@media(max-width:410px){.availability{gap:.35rem;font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){.field{touch-action:pan-y}}

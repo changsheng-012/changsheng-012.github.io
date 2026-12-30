@@ -2,7 +2,10 @@
 (() => {
   const canvas = document.querySelector('#knot'), ctx = canvas.getContext('2d');
   const motion = document.querySelector('#motion'), tau = Math.PI * 2;
-  if (!ctx) return;
+  if (!ctx || !window.ResizeObserver || !window.IntersectionObserver) {
+    canvas.closest('figure').hidden = true;
+    return;
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let running = !reduced.matches, visible = true, dragging = false, lastX, lastY;
   let angle = -0.32, tilt = -0.23, roll = -0.33, clock=0, before=0, request=0;
@@ -16,14 +19,15 @@
     const rgb = f<.56 ? [90-72*f/.56,165-90*f/.56,255-7*f/.56] : [18+12*(f-.56)/.44,75-45*(f-.56)/.44,248-87*(f-.56)/.44];
     colours.push('rgba('+rgb.map(Math.round).join(',')+','+(.52+.48*f)+')');
   }
-  const rings=window.matchMedia('(max-width:720px)').matches?200:302;
+  const compact = matchMedia('(max-width:720px)').matches || navigator.hardwareConcurrency <= 4;
+  const rings = compact ? 132 : 224, samples = compact ? 42 : 54;
   for(let i=0; i<rings; i++){
     const t=tau*i/rings;
     const p=[sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-1.14*sin(3*t)];
     const T=unit([cos(t)+4*cos(2*t),-sin(t)+4*sin(2*t),-3.42*cos(3*t)]);
     const U=unit(cross(T,[0,0,1])),V=cross(T,U);
-    for(let j=0;j<62;j++){
-      const a=j*tau/62 + t*.5;
+    for(let j=0;j<samples;j++){
+      const a=j*tau/samples + t*.5;
       const n=U.map((v,k)=>v*cos(a)+V[k]*sin(a));
       const r=.72+.08*sin(t*3)+.024*cos(a*5+t*2.5);
       vertices.push([...p.map((v,k)=>v+r*n[k]),...n]);
@@ -53,7 +57,7 @@
     // Fine, regular points allow the back face to be seen through the surface.
     for(const b of buckets){
       for(let i=0;i<b.length;i+=4){
-        const rad=(rings === 200 ? .42 : .36)+s*b[i+3]*.64;
+        const rad=(compact ? .56 : .43)+s*b[i+3]*.64;
         ctx.fillStyle=colours[b[i+2]];
         ctx.fillRect(dx+s*b[i]-rad,dy+s*b[i+1]-rad,rad*2,rad*2);
       }
@@ -62,7 +66,7 @@
   function frame(t){
     request=0;
     if (!running||!visible||document.hidden||dragging||document.querySelector('dialog[open]'))return;
-    if(t-before>46){
+    if(t-before>(compact ? 62 : 46)){
       clock+=Math.min(64,t-before)*.001;before=t;
       roll+=.00155;angle+=.0015*cos(clock*.48);tilt+=.0015*sin(clock*.43);render();
     }
