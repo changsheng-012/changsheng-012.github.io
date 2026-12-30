@@ -65,15 +65,23 @@ self.addEventListener('fetch', event => {
     // Give them the bundled edition even if the demo's server is unreachable.
     const archive = new URL('Raj_Patel_Portfolio.zip', HOME).href;
     const cache = await opened;
-    if (!await cache?.match(archive)) return fast || online;
+    const saved = await cache?.match(archive);
+    if (!saved) return fast || online;
+    const blob = await saved.blob();
+    const localURL = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
     return new Response(`<!doctype html><html lang="en"><meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>Open the offline demo · Raj Patel</title>
+      <link rel="icon" href="data:,"><title>Open the offline demo · Raj Patel</title>
       <style>body{max-width:32rem;margin:12vh auto;padding:1.5rem;color:#142143;font:1.15rem/1.5 system-ui}
       a{color:#2343c9;display:inline-block;margin-right:1em;padding:.5em 0}</style>
       <h1>This demo is taking too long</h1><p>The full portfolio is saved in this browser.
       Download the ZIP, extract it and open the HTML file to try all five demos offline.</p>
-      <a href="${archive}" download>Download offline copy</a>
+      <a href="${localURL}" download="Raj_Patel_Portfolio.zip">Download offline copy</a>
       <a href="${HOME}#work">Back to projects</a></html>`,
       {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
   })());

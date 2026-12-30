@@ -262,3 +262,4 @@ section.work{padding-bottom:4.2rem}
 .availability strong{color:#156351;font-weight:700}
 @media(max-width:410px){.availability{gap:.35rem;font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){.field{touch-action:pan-y}}
+a[aria-busy=true]{opacity:.62;cursor:progress}

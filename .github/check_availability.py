@@ -120,7 +120,12 @@ def check_cache(browser):
             page.goto(url + "index.html#work")
             page.locator('#cutpath button', has_text="IP + port").click()
             assert page.locator("#cutpath output").inner_text() == "0 extra"
-            print("HTTP failures, saved download and offline navigation passed", flush=True)
+            for selector, filename in [(".availability a", ARCHIVE), ("a.download", CV)]:
+                with page.expect_download() as result:
+                    page.locator(selector).click()
+                assert result.value.suggested_filename == filename
+                assert result.value.path().read_bytes() == Path("dist", filename).read_bytes()
+            print("HTTP failures, ZIP, CV and offline navigation passed", flush=True)
     finally:
         server.shutdown()
         server.server_close()
